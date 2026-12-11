@@ -36,60 +36,60 @@ var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=
   margin-block-end: var(--krconv-field-group-gap);
 `,Rn=Q(`p`)`
   margin-block: var(--krconv-field-label-gap) 0;
-`;function zn({titleId:e,title:t,encodingId:n,encodingLabel:r,inputId:i,inputLabel:a,outputId:o,outputLabel:s,submitLabel:c,encoding:l,input:u,result:d,onEncodingChange:f,onInput:p,onSubmit:m}){let h=`${e}-panel`;return B`
-    <${Nn} aria-labelledby=${e} className="accordion-item">
-      <h3 class="accordion-header" id=${e}>
+`;function zn({config:e,encoding:t,input:n,result:r,onEncodingChange:i,onInput:a,onSubmit:o}){let s=`${e.title.id}-panel`;return B`
+    <${Nn} aria-labelledby=${e.title.id} className="accordion-item">
+      <h3 class="accordion-header" id=${e.title.id}>
         <button
-          aria-controls=${h}
+          aria-controls=${s}
           aria-expanded="true"
           class="accordion-button"
-          data-bs-target=${`#${h}`}
+          data-bs-target=${`#${s}`}
           data-bs-toggle="collapse"
           type="button"
         >
-          ${t}
+          ${e.title.label}
         </button>
       </h3>
       <div
-        aria-labelledby=${e}
+        aria-labelledby=${e.title.id}
         class="accordion-collapse collapse show"
-        id=${h}
+        id=${s}
       >
         <div class="accordion-body">
           <${Pn}>
-            <${$} className="form-label" for=${n}>${r}</${$}>
+            <${$} className="form-label" for=${e.encoding.id}>${e.encoding.label}</${$}>
             <${Fn}
               className="form-select"
-              id=${n}
-              onChange=${f}
-              value=${l}
+              id=${e.encoding.id}
+              onChange=${i}
+              value=${t}
             >
               <option value="euc-kr">EUC-KR</option>
               <option value="utf-16le">UTF-16LE</option>
             </${Fn}>
           </${Pn}>
           <${Pn}>
-            <${$} className="form-label" for=${i}>${a}</${$}>
+            <${$} className="form-label" for=${e.input.id}>${e.input.label}</${$}>
             <${In}
               className="form-control"
-              id=${i}
-              onInput=${p}
+              id=${e.input.id}
+              onInput=${a}
               rows="4"
-              value=${u}
+              value=${n}
             />
           </${Pn}>
           <${Ln}>
-            <button class="btn btn-primary" onClick=${m} type="button">${c}</button>
-            ${d.value.error&&B`<${Rn} className="text-danger" role="alert">${d.value.error}</${Rn}>`}
+            <button class="btn btn-primary" onClick=${o} type="button">${e.submitLabel}</button>
+            ${r.value.error&&B`<${Rn} className="text-danger" role="alert">${r.value.error}</${Rn}>`}
           </${Ln}>
           <${Pn}>
-            <${$} className="form-label" for=${o}>${s}</${$}>
+            <${$} className="form-label" for=${e.output.id}>${e.output.label}</${$}>
             <${In}
               className="form-control result-field"
-              id=${o}
+              id=${e.output.id}
               readOnly
               rows="4"
-              value=${d.value.value}
+              value=${r.value.value}
             />
           </${Pn}>
         </div>
@@ -101,22 +101,14 @@ var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=
   padding: var(--krconv-content-padding);
   text-align: left;
   width: 100%;
-`;function Vn({language:e,initialEncoding:t,initialText:n,initialAddresses:r}){let i=xn[e],a=bn({initialEncoding:t,initialText:n,initialAddresses:r});return B`
+`;function Vn({language:e,initialEncoding:t,initialText:n,initialAddresses:r}){let i=xn[e],a=bn({initialEncoding:t,initialText:n,initialAddresses:r}),o={title:{id:`encode-title`,label:i.encode},encoding:{id:`krconv-encode-encoding`,label:i.encoding},input:{id:`krconv-text`,label:i.inputText},output:{id:`krconv-encoded`,label:i.encoded},submitLabel:i.encodeButton},s={title:{id:`decode-title`,label:i.decode},encoding:{id:`krconv-decode-encoding`,label:i.decodeEncoding},input:{id:`krconv-addresses`,label:i.addresses},output:{id:`krconv-decoded`,label:i.decoded},submitLabel:i.decodeButton};return B`
     <${Bn} aria-labelledby="krconv-title" className="container" lang=${e}>
       <h2 id="krconv-title">${i.title}</h2>
       <p>${i.description}</p>
 
       <div class="accordion" id="krconv-sections">
         <${zn}
-          titleId="encode-title"
-          title=${i.encode}
-          encodingId="krconv-encode-encoding"
-          encodingLabel=${i.encoding}
-          inputId="krconv-text"
-          inputLabel=${i.inputText}
-          outputId="krconv-encoded"
-          outputLabel=${i.encoded}
-          submitLabel=${i.encodeButton}
+          config=${o}
           encoding=${a.encode.encoding}
           input=${a.encode.text}
           result=${a.encode.result}
@@ -125,15 +117,7 @@ var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=
           onSubmit=${a.handleEncode}
         />
         <${zn}
-          titleId="decode-title"
-          title=${i.decode}
-          encodingId="krconv-decode-encoding"
-          encodingLabel=${i.decodeEncoding}
-          inputId="krconv-addresses"
-          inputLabel=${i.addresses}
-          outputId="krconv-decoded"
-          outputLabel=${i.decoded}
-          submitLabel=${i.decodeButton}
+          config=${s}
           encoding=${a.decode.encoding}
           input=${a.decode.addresses}
           result=${a.decode.result}
