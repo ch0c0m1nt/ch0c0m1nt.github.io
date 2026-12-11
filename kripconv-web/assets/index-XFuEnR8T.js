@@ -15,6 +15,22 @@ var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=
 `,Fn=Q(`select`)`
   padding-block: var(--krconv-control-padding-block);
 `,In=Q(`textarea`)`
+  &.form-control:not(.result-field),
+  &.form-control:not(.result-field):hover,
+  &.form-control:not(.result-field):focus,
+  &.form-control:not(.result-field):active {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  &.form-control.result-field,
+  &.form-control.result-field:hover,
+  &.form-control.result-field:focus,
+  &.form-control.result-field:active {
+    background-color: #555555;
+    color: #aaaaaa;
+  }
+
   padding: var(--krconv-control-padding);
 `,Ln=Q(`div`)`
   margin-block-end: var(--krconv-field-group-gap);
@@ -69,7 +85,7 @@ var e=Object.create,t=Object.defineProperty,n=Object.getOwnPropertyDescriptor,r=
           <${Pn}>
             <${$} className="form-label" for=${o}>${s}</${$}>
             <${In}
-              className="form-control"
+              className="form-control result-field"
               id=${o}
               readOnly
               rows="4"
